@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI MindShift - الدليل الشامل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Markdown Parser for API responses -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        .term-highlight {
+            color: #2563eb;
+            font-weight: 700;
+            font-family: sans-serif; /* English font for terms */
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Animation for the AI Tools section */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        /* Markdown Styles inside AI responses */
+        .prose strong { color: #60a5fa; }
+        .prose ul { list-style-type: disc; list-style-position: inside; margin-top: 0.5rem; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Hero Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i data-lucide="brain-circuit" class="text-blue-600 w-8 h-8"></i>
+                <h1 class="text-2xl font-bold text-slate-900">AI MindShift</h1>
+            </div>
+            <div class="text-sm text-slate-500 hidden md:block">
+                إعداد: م. معتز الشريف
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- Intro: What is AI? -->
+        <section class="bg-white rounded-2xl p-6 shadow-lg border-r-4 border-blue-600">
+            <h2 class="text-3xl font-bold mb-4 text-slate-900">1. أساسيات الذكاء الاصطناعي (AI Foundations)</h2>
+            <p class="text-lg leading-relaxed mb-6">
+                بص يا هندسة، الـ <span class="term-highlight">Artificial Intelligence (AI)</span> ببساطة هو أنظمة بتعمل مهام كانت محتاجة ذكاء بشري زمان. الموديلات دي بتتعلم بـ 3 طرق رئيسية موجودة في البريزنتيشن:
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-slate-50 p-4 rounded-xl">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="book-open" class="text-blue-500"></i>
+                        <h3 class="font-bold text-lg">Supervised Learning</h3>
+                    </div>
+                    <p class="text-sm text-slate-600">التعلم بإشراف: يعني بندي الكمبيوتر الداتا ومعاها الإجابة الصح، زي ما يكون معاه "نموذج إجابة" يذاكر منه.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="compass" class="text-purple-500"></i>
+                        <h3 class="font-bold text-lg">Unsupervised Learning</h3>
+                    </div>
+                    <p class="text-sm text-slate-600">التعلم بدون إشراف: هنا بنسيبه يعوم مع نفسه في الداتا ويطلع هو الأنماط (Patterns) من غير ما نقوله ايه الصح.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="gamepad-2" class="text-green-500"></i>
+                        <h3 class="font-bold text-lg">Reinforcement Learning</h3>
+                    </div>
+                    <p class="text-sm text-slate-600">التعلم بالتعزيز: زي تدريب الكلب كدة (مؤاخذة في الكلمة)، لو عمل صح ياخد مكافأة، لو غلط يتعاقب، فيتعلم بالمحاولة والخطأ.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How LLMs Work & Challenges -->
+        <section>
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="cpu" class="text-blue-600"></i>
+                كيف تعمل الـ LLMs والتحديات
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Mechanics -->
+                <div class="bg-white p-6 rounded-2xl shadow-md">
+                    <h3 class="font-bold text-xl mb-3 text-blue-700">إزاي بتشتغل؟ (Mechanics)</h3>
+                    <ul class="space-y-3 list-disc list-inside text-slate-700">
+                        <li><span class="term-highlight">Training Data:</span> جودة الموديل بتعتمد بشكل أساسي على جودة الداتا اللي اتدرب عليها.</li>
+                        <li><span class="term-highlight">Word Patterns:</span> الموديل مش "بيفهم" زينا، هو "بيحلل أنماط" الكلام وبيعرف ايه الكلمة اللي عليها الدور تيجي في السياق ده.</li>
+                        <li><span class="term-highlight">Inference Process:</span> عملية التوقع واستنتاج المخرجات بناءً على الهيكل اللي اتعلمه.</li>
+                    </ul>
+                </div>
+                <!-- Hallucinations & Ethics -->
+                <div class="bg-white p-6 rounded-2xl shadow-md">
+                    <h3 class="font-bold text-xl mb-3 text-red-600">خد بالك من المشاكل (Risks)</h3>
+                    <ul class="space-y-3 text-slate-700">
+                        <li class="flex gap-2">
+                            <i data-lucide="alert-triangle" class="text-orange-500 w-5 h-5 mt-1"></i>
+                            <div>
+                                <span class="font-bold">Hallucinations (التخريف):</span>
+                                <p class="text-sm">ساعات الموديل "يألف" معلومة بثقة تامة وهي غلط تماماً. لازم تراجع وراه.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-2">
+                            <i data-lucide="scale" class="text-orange-500 w-5 h-5 mt-1"></i>
+                            <div>
+                                <span class="font-bold">Bias & Ethics (التحيز):</span>
+                                <p class="text-sm">الموديل ممكن يكون متحيز بناءً على الداتا اللي شافها، ولازم نراعي الخصوصية والعدالة في استخدامه.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Model Comparison Table -->
+        <section class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl overflow-hidden">
+            <div class="flex justify-between items-end mb-6">
+                <h2 class="text-2xl font-bold">مقارنة عمالقة الـ AI</h2>
+                <span class="text-xs text-slate-400 bg-slate-800 px-2 py-1 rounded">تحديث 2025</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                    <thead class="bg-slate-800 text-slate-300 border-b border-slate-700">
+                        <tr>
+                            <th class="p-3">الموديل (Model)</th>
+                            <th class="p-3">الشركة (Company)</th>
+                            <th class="p-3">الخلاصة (بالمصري)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-700">
+                        <tr>
+                            <td class="p-3 font-bold text-blue-400">GPT-5 & GPT-5 Thinking</td>
+                            <td class="p-3">OpenAI</td>
+                            <td class="p-3">ده "الباشا" بتاعهم. لو عايز أعلى ذكاء وتحليل منطقي معقد، مفيش غيره. نسخة Thinking بطيئة بس دقيقة جداً.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold text-green-400">Gemini 2.5 Pro</td>
+                            <td class="p-3">Google</td>
+                            <td class="p-3">وحش الـ "Multimodal". لو عندك ملفات كتير، فيديو، صور، وعايز تحللهم مع بعض، ده بتاعك.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold text-orange-400">Claude Sonnet 4.5</td>
+                            <td class="p-3">Anthropic</td>
+                            <td class="p-3">متزن جداً، آمن، وكتابته طبيعية "مش روبوت أوي". ممتاز في الكودنج والكتابة الإبداعية.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold text-yellow-400">Grok 4</td>
+                            <td class="p-3">xAI</td>
+                            <td class="p-3">دمه خفيف وساخر (Fun mode)، وقوي جداً في البحث عن الترندات والحاجات اللي بتحصل دلوقتي حالا.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold text-teal-400">Sonar / Perplexity</td>
+                            <td class="p-3">Perplexity</td>
+                            <td class="p-3">ده جوجل الجديد. لو عايز بحث سريع، دقيق، مع مصادر (Citations) عشان تتأكد من الكلام، استخدم ده.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Prompt Engineering Core -->
+        <section>
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">هندسة الأوامر (Prompt Engineering)</h2>
+                <p class="text-slate-600 mt-2">عشان تاخد أحسن نتيجة من الـ AI، لازم تكلمه صح. المعادلة بسيطة:</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-blue-50 border border-blue-100 p-6 rounded-2xl text-center hover:shadow-md transition">
+                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="user-circle" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1. الشخصية (Persona)</h3>
+                    <p class="text-sm text-slate-600">قول للـ AI يمثل دور مين. "انت مهندس خبير"، "انت مدرس"، "انت كاتب ساخر". ده بيظبط نبرة الكلام.</p>
+                </div>
+                <div class="bg-blue-50 border border-blue-100 p-6 rounded-2xl text-center hover:shadow-md transition">
+                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="check-square" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">2. المهمة (Task)</h3>
+                    <p class="text-sm text-slate-600">حدد انت عايز ايه بوضوح. فعل أمر مباشر: "اكتب"، "لخص"، "حلل"، "ترجم". بلاش كلام عايم.</p>
+                </div>
+                <div class="bg-blue-50 border border-blue-100 p-6 rounded-2xl text-center hover:shadow-md transition">
+                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">3. السياق (Context)</h3>
+                    <p class="text-sm text-slate-600">اديله خلفية عن الموضوع. "أنا بكتب إيميل لمديري"، "الجمهور المستهدف مبتدئين". السياق بيفرق في جودة الرد.</p>
+                </div>
+            </div>
+
+            <!-- Configuration -->
+            <div class="bg-gray-800 text-white p-6 rounded-2xl mb-8">
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <i data-lucide="sliders" class="text-blue-400"></i>
+                    إعدادات الموديل (Model Configuration)
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6 text-sm">
+                    <div>
+                        <span class="block text-blue-400 font-bold mb-1">Temperature (الحرارة)</span>
+                        <p class="text-gray-300">مش حرارة الجو! دي نسبة "الإبداع". لو عالية (0.9) الموديل هيألف ويبدع. لو واطية (0.1) هيبقى دقيق ورسمي وميكررش كلام غريب.</p>
+                    </div>
+                    <div>
+                        <span class="block text-blue-400 font-bold mb-1">Top-K</span>
+                        <p class="text-gray-300">بتحدد للموديل يختار من بين كام كلمة محتملة جاية. بتقلل العشوائية شوية وبتحافظ على السياق.</p>
+                    </div>
+                    <div>
+                        <span class="block text-blue-400 font-bold mb-1">Top-P (Nucleus)</span>
+                        <p class="text-gray-300">بتختار من مجموعة كلمات احتمالاتها عالية بس. طريقة تانية للتحكم في "التخريف" والجودة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Interactive Tools Section -->
+        <section class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+            <!-- decorative blobs -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+            
+            <h2 class="text-3xl font-bold mb-8 relative z-10 flex items-center gap-3">
+                <i data-lucide="sparkles" class="text-yellow-400"></i>
+                جرب بنفسك: أدوات الذكاء الاصطناعي ✨
+            </h2>
+        
+            <div class="grid lg:grid-cols-2 gap-8 relative z-10">
+                <!-- Tool 1: Prompt Optimizer -->
+                <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-xl flex flex-col">
+                    <h3 class="text-xl font-bold text-blue-300 mb-4 flex items-center gap-2">
+                        <i data-lucide="wand-2"></i>
+                        مُحسن البرومبت (APE Simulator)
+                    </h3>
+                    <p class="text-sm text-gray-300 mb-4">مش عارف تكتب برومبت؟ اكتب فكرتك بسيطة هنا، والذكاء الاصطناعي هيحوله لبرومبت احترافي (Persona + Task + Context) ويقولك عمل كدة ليه.</p>
+                    <textarea id="promptInput" rows="3" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500 outline-none mb-4 transition" placeholder="مثال: عايز خطة تسويق لمطعم برجر..."></textarea>
+                    <button onclick="optimizePrompt()" id="optimizeBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition flex justify-center items-center gap-2 mt-auto">
+                        <span>حسن لي البرومبت ✨</span>
+                    </button>
+                    <div id="optimizerResult" class="mt-4 hidden animate-fade-in">
+                        <div class="bg-slate-950/80 border border-blue-500/30 rounded-lg p-4 text-sm text-gray-200 prose prose-invert max-w-none" id="optimizerOutput"></div>
+                    </div>
+                </div>
+        
+                <!-- Tool 2: Concept Simplifier -->
+                <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-xl flex flex-col">
+                    <h3 class="text-xl font-bold text-purple-300 mb-4 flex items-center gap-2">
+                        <i data-lucide="lightbulb"></i>
+                        بسطهالي (AI Explainer)
+                    </h3>
+                    <p class="text-sm text-gray-300 mb-4">قابلك مصطلح "مجعلس" في الـ AI؟ اكتبه هنا والـ AI هيشرحهولك بتشبيه مصري بسيط (كورة، أكل، مواصلات).</p>
+                    <input type="text" id="conceptInput" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 text-white placeholder-gray-500 focus:ring-2 focus:ring-purple-500 outline-none mb-4 transition" placeholder="مثال: Reinforcement Learning, Hallucination...">
+                    <button onclick="explainConcept()" id="explainBtn" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition flex justify-center items-center gap-2 mt-auto">
+                        <span>بسطهالي ✨</span>
+                    </button>
+                    <div id="explainerResult" class="mt-4 hidden animate-fade-in">
+                        <div class="bg-slate-950/80 border border-purple-500/30 rounded-lg p-4 text-sm text-gray-200 prose prose-invert max-w-none" id="explainerOutput"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Techniques -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-slate-900">تقنيات متقدمة (Advanced Techniques)</h2>
+            
+            <!-- Basic Techniques -->
+            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <div class="bg-slate-100 px-6 py-3 font-bold border-b border-slate-200">أساليب التلقين (Basic Strategies)</div>
+                <div class="p-6 grid md:grid-cols-3 gap-6">
+                    <div>
+                        <h4 class="font-bold text-blue-700 mb-1">Zero-shot</h4>
+                        <p class="text-sm">بتسأله خبط لزق من غير أمثلة. "اكتب قصيدة عن مصر".</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-blue-700 mb-1">One-shot</h4>
+                        <p class="text-sm">بتديله مثال واحد عشان يفهم قصدك. "زي ما حولت الجملة دي، حول الجملة اللي بعدها".</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-blue-700 mb-1">Few-shot</h4>
+                        <p class="text-sm">بتديله كذا مثال (Patterns) عشان يلقط النمط المعقد ويقلدك بالظبط.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reasoning Techniques -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-indigo-50 p-6 rounded-xl">
+                    <h3 class="font-bold text-indigo-800 mb-2 text-lg">Chain of Thought (CoT)</h3>
+                    <p class="text-sm text-slate-700 mb-2">
+                        بدل ما تطلب الإجابة علطول، قوله <span class="bg-white px-1 rounded font-mono text-xs border">Let's think step by step</span> (خلينا نفكر خطوة خطوة).
+                    </p>
+                    <p class="text-xs text-slate-500">ده بيخليه يقلل الغلطات المنطقية والحسابية بشكل كبير.</p>
+                </div>
+                <div class="bg-indigo-50 p-6 rounded-xl">
+                    <h3 class="font-bold text-indigo-800 mb-2 text-lg">Tree of Thoughts (ToT)</h3>
+                    <p class="text-sm text-slate-700 mb-2">
+                        شجرة الأفكار. بنخلي الموديل يطلع كذا مسار للحل، ويقيم كل مسار، ويختار الأفضل.
+                    </p>
+                    <p class="text-xs text-slate-500">ممتازة في حل المشاكل المعقدة (Problem Solving).</p>
+                </div>
+            </div>
+
+            <!-- APE & ReAct -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="border border-slate-200 p-5 rounded-xl">
+                    <h4 class="font-bold text-slate-800">Automatic Prompt Engineering (APE)</h4>
+                    <p class="text-sm text-slate-600 mt-1">خلي الذكاء الاصطناعي هو اللي يكتبلك البرومبت! قوله "اكتبلي برومبت يخليني أطلع أحسن نتيجة للمهمة دي".</p>
+                </div>
+                <div class="border border-slate-200 p-5 rounded-xl">
+                    <h4 class="font-bold text-slate-800">ReAct (Reason + Act)</h4>
+                    <p class="text-sm text-slate-600 mt-1">دمج التفكير مع الفعل. الموديل يفكر الأول، وبعدين ياخد أكشن (زي إنه يعمل بحث)، وبعدين يرجع يجاوبك.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Practices Footer -->
+        <section class="bg-green-50 border border-green-200 rounded-2xl p-6 mt-8">
+            <h2 class="text-xl font-bold text-green-800 mb-4 flex items-center gap-2">
+                <i data-lucide="thumbs-up" class="w-5 h-5"></i>
+                خلاصة الكلام (Best Practices)
+            </h2>
+            <ul class="grid md:grid-cols-3 gap-4 text-sm text-green-900">
+                <li class="flex gap-2 items-start">
+                    <i data-lucide="check" class="w-4 h-4 mt-1 opacity-75"></i>
+                    <span><strong class="block">Be Specific:</strong> خليك محدد جداً، بلاش كلام عام.</span>
+                </li>
+                <li class="flex gap-2 items-start">
+                    <i data-lucide="check" class="w-4 h-4 mt-1 opacity-75"></i>
+                    <span><strong class="block">Positive Phrasing:</strong> قوله "اعمل كذا" أحسن ما تقوله "ماتعملش كذا". الإيجاب بيجيب نتيجة أحسن.</span>
+                </li>
+                <li class="flex gap-2 items-start">
+                    <i data-lucide="check" class="w-4 h-4 mt-1 opacity-75"></i>
+                    <span><strong class="block">Iterate:</strong> مفيش برومبت بيطلع صح من أول مرة. جرب، عدل، وشوف النتيجة، وعيد تاني.</span>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
+        <p>تم تجميع هذا المحتوى خصيصاً للمهندس/ معتز الشريف</p>
+        <p class="mt-2 text-xs text-slate-600">جميع الحقوق محفوظة للمحتوى الأصلي في العروض التقديمية</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        const apiKey = "AIzaSyCTJKS-DlAiJIMC0scPOtejXYSEslAtUyo"; // Will be provided by the environment
+
+        async function callGemini(prompt, systemInstruction) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                const data = await response.json();
+                return data.candidates[0].content.parts[0].text;
+            } catch (error) {
+                console.error('Error calling Gemini:', error);
+                return "حصل مشكلة في الاتصال بالـ API. جرب تاني كمان شوية.";
+            }
+        }
+
+        async function optimizePrompt() {
+            const input = document.getElementById('promptInput').value;
+            if (!input.trim()) return;
+
+            const btn = document.getElementById('optimizeBtn');
+            const resultDiv = document.getElementById('optimizerResult');
+            const outputDiv = document.getElementById('optimizerOutput');
+
+            // Loading state
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="loader-2" class="animate-spin"></i> جاري التحسين...`;
+            btn.disabled = true;
+            lucide.createIcons();
+
+            const systemPrompt = `
+            أنت خبير في هندسة الأوامر (Prompt Engineering). مهمتك هي تحسين البرومبت الذي يدخله المستخدم باستخدام تقنيات APE (Automatic Prompt Engineering).
+            1. قم بإعادة صياغة البرومبت ليكون باللغة الإنجليزية (لأنها الأدق) ويحتوي بوضوح على: Persona (الشخصية), Task (المهمة), Context (السياق).
+            2. بعد البرومبت المحسن، اشرح باللغة العربية المصرية (بلهجة ودودة) إيه اللي ضفته وليه ده هيحسن النتيجة.
+            
+            Format the output with Markdown. Use bolding for headers.
+            Example Format:
+            **Optimized Prompt:**
+            [The English prompt here]
+
+            **ليه ده أحسن؟:**
+            [Explanation in Egyptian Arabic]
+            `;
+
+            const response = await callGemini(input, systemPrompt);
+
+            // Render Markdown
+            outputDiv.innerHTML = marked.parse(response);
+            resultDiv.classList.remove('hidden');
+            
+            // Reset button
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            lucide.createIcons();
+        }
+
+        async function explainConcept() {
+            const input = document.getElementById('conceptInput').value;
+            if (!input.trim()) return;
+
+            const btn = document.getElementById('explainBtn');
+            const resultDiv = document.getElementById('explainerResult');
+            const outputDiv = document.getElementById('explainerOutput');
+
+            // Loading state
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="loader-2" class="animate-spin"></i> جاري التبسيط...`;
+            btn.disabled = true;
+            lucide.createIcons();
+
+            const systemPrompt = `
+            أنت خبير ذكاء اصطناعي مصري دمه خفيف وشاطر في الشرح. مهمتك تبسيط أي مصطلح تقني يدخله المستخدم.
+            الشرح لازم يكون:
+            1. باللهجة المصرية العامية.
+            2. بيستخدم تشبيهات من الحياة اليومية في مصر (زي الأكل، المواصلات، الكورة، القهوة).
+            3. قصير ومفيد (مش محاضرة طويلة).
+            4. لو المصطلح بالانجليزي، اشرح معناه بالعربي.
+            `;
+
+            const response = await callGemini(input, systemPrompt);
+
+            // Render Markdown
+            outputDiv.innerHTML = marked.parse(response);
+            resultDiv.classList.remove('hidden');
+
+            // Reset button
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
