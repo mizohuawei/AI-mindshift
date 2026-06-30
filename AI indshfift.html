@@ -275,6 +275,54 @@
             </div>
         </section>
 
+        <!-- EGX30 Daily Trade Tool -->
+        <section class="bg-gradient-to-br from-emerald-950 to-slate-900 text-white rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+            <!-- decorative blobs -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-emerald-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-yellow-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+            <h2 class="text-3xl font-bold mb-2 relative z-10 flex items-center gap-3">
+                <i data-lucide="trending-up" class="text-emerald-400"></i>
+                مساعد البورصة المصرية EGX30 📈
+            </h2>
+            <p class="text-sm text-emerald-200/80 mb-8 relative z-10">
+                اضغط الزرار والـ AI هيبحث على آخر بيانات السوق (أسعار + أخبار) ويعملك Watchlist تعليمية بنقاط دخول وأهداف ووقف خسارة — بالمصري.
+            </p>
+
+            <div class="relative z-10 bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-xl">
+                <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm text-emerald-200 mb-1">عدد الأسهم في الـ Watchlist</label>
+                        <select id="egxPicks" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-emerald-500 outline-none transition">
+                            <option value="3">3 أسهم</option>
+                            <option value="4">4 أسهم</option>
+                            <option value="5">5 أسهم</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-emerald-200 mb-1">مستوى المخاطرة</label>
+                        <select id="egxRisk" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-emerald-500 outline-none transition">
+                            <option value="متحفظ">متحفظ</option>
+                            <option value="متوازن" selected>متوازن</option>
+                            <option value="عنيف">عنيف (مخاطرة عالية)</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="analyzeEgx30()" id="egxBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg transition flex justify-center items-center gap-2">
+                    <span>حلل لي البورصة النهاردة ✨</span>
+                </button>
+
+                <div id="egxResult" class="mt-4 hidden animate-fade-in">
+                    <div class="bg-slate-950/80 border border-emerald-500/30 rounded-lg p-4 text-sm text-gray-200 prose prose-invert max-w-none overflow-x-auto" id="egxOutput"></div>
+                </div>
+
+                <p class="mt-4 text-xs text-yellow-300/90 flex items-start gap-2">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span>إخلاء مسؤولية: ده تحليل تعليمي مولّد بالذكاء الاصطناعي ومش نصيحة استثمارية. الأسعار ممكن تكون متأخرة أو غير دقيقة. اتأكد بنفسك من الأرقام وارجع لمستشار مالي مرخّص قبل أي قرار. أي قرار على مسؤوليتك.</span>
+                </p>
+            </div>
+        </section>
+
         <!-- Techniques -->
         <section class="space-y-6">
             <h2 class="text-2xl font-bold text-slate-900">تقنيات متقدمة (Advanced Techniques)</h2>
@@ -364,13 +412,18 @@
 
         const apiKey = "AIzaSyCTJKS-DlAiJIMC0scPOtejXYSEslAtUyo"; // Will be provided by the environment
 
-        async function callGemini(prompt, systemInstruction) {
+        async function callGemini(prompt, systemInstruction, useSearch = false) {
             const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-            
+
             const payload = {
                 contents: [{ parts: [{ text: prompt }] }],
                 systemInstruction: { parts: [{ text: systemInstruction }] }
             };
+
+            // Enable Google Search grounding for tools that need live data (e.g. EGX30 prices/news)
+            if (useSearch) {
+                payload.tools = [{ google_search: {} }];
+            }
 
             try {
                 const response = await fetch(url, {
@@ -379,7 +432,14 @@
                     body: JSON.stringify(payload)
                 });
 
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                if (!response.ok) {
+                    // If grounding isn't permitted on this key/plan, retry once without it (degraded mode)
+                    if (useSearch) {
+                        console.warn('Grounded call failed, retrying without Google Search...');
+                        return await callGemini(prompt, systemInstruction, false);
+                    }
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
 
                 const data = await response.json();
                 return data.candidates[0].content.parts[0].text;
@@ -453,6 +513,68 @@
             `;
 
             const response = await callGemini(input, systemPrompt);
+
+            // Render Markdown
+            outputDiv.innerHTML = marked.parse(response);
+            resultDiv.classList.remove('hidden');
+
+            // Reset button
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            lucide.createIcons();
+        }
+
+        async function analyzeEgx30() {
+            const btn = document.getElementById('egxBtn');
+            const resultDiv = document.getElementById('egxResult');
+            const outputDiv = document.getElementById('egxOutput');
+
+            const picks = document.getElementById('egxPicks').value || 3;
+            const risk = document.getElementById('egxRisk').value || 'متوازن';
+            const today = new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            // Loading state
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="loader-2" class="animate-spin"></i> جاري تحليل البورصة...`;
+            btn.disabled = true;
+            lucide.createIcons();
+
+            const systemPrompt = `
+            أنت محلل أسواق مصري منضبط وودود، بتعمل Watchlist تعليمية يومية لمؤشر البورصة المصرية EGX30.
+            بتكتب باللهجة المصرية، وبتستخدم البحث (Google Search) عشان تجيب أسعار وأخبار حقيقية النهاردة.
+
+            قواعد لازمة:
+            1. ممنوع تألف أسعار أو أرقام. أي رقم في التوصية لازم يكون من بحث حقيقي النهاردة.
+            2. لو مقدرتش تجيب بيانات حية، قول كده بصراحة وما تعملش توصيات مؤلفة.
+            3. خد بالك من حدود السعر اليومية (±10% لمعظم الأسهم) وسيولة الأسهم الصغيرة.
+            4. ده تحليل تعليمي مش نصيحة استثمارية.
+
+            مستوى المخاطرة المطلوب: ${risk}. عدد الأسهم المطلوبة في الـ Watchlist: ${picks}.
+
+            اطلع المخرجات Markdown بالشكل ده:
+
+            # 📊 توصيات EGX30 — ${today}
+
+            ## نظرة عامة على السوق
+            - مستوى مؤشر EGX30 وتغير اليوم (%)
+            - المزاج العام والسيولة
+            - أهم الأخبار والمحركات (الدولار، الفايدة، أخبار الشركات)
+
+            ## ⭐ الـ Watchlist
+            جدول فيه الأعمدة دي: السهم | الكود | السعر الحالي | نطاق الدخول | الهدف | وقف الخسارة | المخاطرة | السبب
+
+            ## 🛡️ إدارة المخاطر
+            نصايح مختصرة عن حجم المركز ووقف الخسارة.
+
+            ## ⚠️ إخلاء مسؤولية
+            تحليل تعليمي مش نصيحة استثمارية، الأسعار ممكن تكون متأخرة، اتأكد بنفسك وارجع لمستشار مالي مرخّص.
+
+            في الآخر اكتب المصادر/اللينكات اللي استخدمتها.
+            `;
+
+            const userPrompt = `اعمللي تحليل وتوصيات EGX30 لجلسة النهاردة (${today})، مستوى مخاطرة ${risk}، و${picks} أسهم في الـ Watchlist.`;
+
+            const response = await callGemini(userPrompt, systemPrompt, true);
 
             // Render Markdown
             outputDiv.innerHTML = marked.parse(response);
